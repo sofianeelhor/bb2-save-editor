@@ -181,17 +181,15 @@
 </div>
 
 <style>
-  .layout { display: grid; grid-template-columns: 660px minmax(0, 1fr); gap: 22px; align-items: start; }
-  @media (max-width: 1280px) { .layout { grid-template-columns: minmax(0, 660px); } }
-  .left { display: flex; flex-direction: column; gap: 18px; }
+  .layout { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 22px; align-items: start; }
+  .left { display: grid; grid-template-columns: 230px 660px; gap: 18px; align-items: start; }
 
-  .party { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; padding-bottom: 14px; }
+  .party { display: flex; flex-direction: column; gap: 8px; }
   .member {
     --cut: 10px; --edge: #fbfbfb; --fill: #3c4165;
     display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 80px; padding: 0 14px; text-align: left;
     filter: drop-shadow(1px 1px 0 #828282);
   }
-  .member:nth-child(even) { transform: translateY(14px); }
   .member::after { box-shadow: inset 0 -22px 0 #242045; }
   .member:not(.filled) { --edge: #3c4165; --fill: #161c2c; filter: none; }
   .member:not(.filled)::after { box-shadow: none; }
@@ -242,4 +240,19 @@
   .controls { flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; border-top: none; padding: 8px 10px 10px; }
   .controls input { width: 118px; }
   .buttons { gap: 8px; }
+
+  @media (max-width: 1480px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 960px) {
+    .left { grid-template-columns: minmax(0, 1fr); }
+    .party { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  }
+  @media (max-width: 560px) {
+    .party { gap: 6px 8px; }
+    .member { padding: 0 8px; }
+    .member :global(.icon) { left: 0; }
+    .member .line:not(.strip) { padding-left: 52px; }
+    .slots { gap: 2px; padding: 4px; }
+    .slot { --scale: 1; height: 56px; padding: 0 0 2px; }
+    .slot .name { display: none; }
+  }
 </style>

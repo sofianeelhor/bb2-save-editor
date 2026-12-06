@@ -62,4 +62,8 @@
   .badges { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; padding: 8px 10px; background: #0b6a62; border-radius: 6px; }
   .badges .label { text-transform: uppercase; width: 100%; }
   .badges button { --fill: #0b4a45; --edge: #8acbc3; }
+  @media (max-width: 560px) {
+    .title { font-size: 24px; }
+    .time input { width: 46px; }
+  }
 </style>

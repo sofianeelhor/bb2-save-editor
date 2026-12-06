@@ -50,15 +50,15 @@
 
 <style>
   .dex { max-width: 1240px; border: 2px solid #101010; }
-  .head { border-top: none; border-bottom: 2px solid #f39228; gap: 18px; padding: 8px 12px; }
+  .head { flex-wrap: wrap; border-top: none; border-bottom: 2px solid #f39228; gap: 8px 18px; padding: 8px 12px; }
   .head b { color: #f39228; }
   .body {
     padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px;
     background: #821808 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='16' fill='%23821808'/%3E%3Crect x='7' width='1' height='16' fill='%238e1c0a'/%3E%3Crect y='7' width='16' height='1' fill='%238e1c0a'/%3E%3Crect x='15' width='1' height='16' fill='%23ba2010'/%3E%3Crect y='15' width='16' height='1' fill='%23ba2010'/%3E%3C/svg%3E");
   }
-  .filters input { width: 260px; }
+  .filters input { width: min(260px, 100%); }
   fieldset { border: none; padding: 0; margin: 0; }
-  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 4px 14px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 4px 14px; }
   .entry {
     display: grid; grid-template-columns: 16px 36px 1fr auto auto; gap: 10px; align-items: center; padding: 4px 22px 4px 10px; min-height: 32px;
     background: #101010; border-bottom: 2px solid #414141; color: #dbdbdb; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
@@ -69,4 +69,9 @@
   .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ball { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #414141; }
   .ball.caught { border-color: #202020; background: #fbfbfb; box-shadow: inset 0 4px 0 #f33820, inset 0 6px 0 #202020; }
+  @media (max-width: 560px) {
+    .body { padding: 10px 8px 14px; }
+    .entry { gap: 6px; padding: 4px 18px 4px 8px; }
+    .entry .check { gap: 4px; }
+  }
 </style>

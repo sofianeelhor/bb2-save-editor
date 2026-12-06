@@ -11,11 +11,13 @@
   import BatchDialog from './ui/BatchDialog.svelte';
   import LivingDexDialog from './ui/LivingDexDialog.svelte';
   import SortDialog from './ui/SortDialog.svelte';
+  import Support from './ui/Support.svelte';
 
   const TABS: [Tab, string][] = [['boxes', 'Boxes'], ['bag', 'Bag'], ['trainer', 'Trainer'], ['dex', 'Pokédex'], ['daycare', 'Day Care']];
   const PKFORGE = 'https://github.com/sofianeelhor/PKForge';
   let input: HTMLInputElement;
   let over = $state(false);
+  let page = $state(location.hash);
   const dirty = $derived((app.rev, !!app.save?.dirty));
   const canUndo = $derived((app.rev, !!app.save?.canUndo));
 
@@ -35,6 +37,16 @@
     }
   }
 
+  function navigate() {
+    page = location.hash;
+    scrollTo(0, 0);
+  }
+
+  function leave() {
+    history.replaceState(null, '', location.pathname + location.search);
+    navigate();
+  }
+
   function drop(e: DragEvent) {
     over = false;
     const file = e.dataTransfer?.files[0];
@@ -45,6 +57,7 @@
 </script>
 
 <svelte:window
+  onhashchange={navigate}
   onkeydown={keys}
   onbeforeunload={(e) => dirty && e.preventDefault()}
   ondragover={(e) => e.dataTransfer?.types.includes('Files') && (e.preventDefault(), (over = true))}
@@ -70,7 +83,9 @@
   <button onclick={open} disabled={app.busy}>Open…</button>
 </header>
 
-{#if app.save}
+{#if page === '#support'}
+  <main><Support onclose={leave} /></main>
+{:else if app.save}
   <nav class="menu">
     {#each TABS as [key, name]}
       <button class:on={app.tab === key} onclick={() => (app.tab = key)}>{name}</button>
@@ -96,13 +111,14 @@
   <main class="start">
     <div class="message welcome" class:over>
       <p>Open a Pokémon Boundless Black 2 save (.sav or .dsv).</p>
-      <div class="row"><span class="spacer"></span><button class="primary" onclick={open} disabled={app.busy}>Open a save…</button></div>
+      <button class="primary" onclick={open} disabled={app.busy}>Open a save…</button>
     </div>
   </main>
 {/if}
 
 <footer>
-  For the Bank and transfers to official games, use <a href={PKFORGE} target="_blank" rel="noreferrer">PKForge</a>. Back up the save before editing.
+  <a class="promo" href={PKFORGE} target="_blank" rel="noreferrer">Android Bank and save editor: use <b>PKForge</b></a>
+  <div class="links"><span>Back up the save before editing.</span><a href="#support">Support</a></div>
 </footer>
 
 {#if app.notice}
@@ -117,7 +133,7 @@
 {#if app.save && app.dialog === 'sort'}<SortDialog />{/if}
 
 <style>
-  .top { position: sticky; top: 0; z-index: 30; gap: 12px; padding: 6px 14px; border-top: none; border-bottom: 2px solid #3c3c3c; }
+  .top { position: sticky; top: 0; z-index: 30; flex-wrap: wrap; gap: 8px 12px; padding: 6px 14px; border-top: none; border-bottom: 2px solid #3c3c3c; }
   .brand {
     padding: 6px 12px 3px; background: var(--cyan); border: 2px solid #101010; box-shadow: inset 0 4px 0 var(--cyan-dark);
     color: #515151; text-shadow: 1px 1px 0 #a2e3eb; text-transform: uppercase; white-space: nowrap;
@@ -133,10 +149,27 @@
   .menu > button.on { --fill: var(--cyan); --edge: #fbfbfb; }
   .tools { gap: 8px; }
   main { padding: 12px 18px; }
-  .start { display: flex; justify-content: center; padding-top: 14vh; }
-  .welcome { max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
+  main { flex: 1; }
+  .start { display: flex; align-items: center; justify-content: center; }
+  .welcome { max-width: 520px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
   .welcome.over { box-shadow: 0 0 0 2px #fbfbfb, 0 0 0 4px var(--cyan); }
   .banner { margin: 8px 18px 0; }
-  footer { padding: 12px 18px 28px; color: #6d7a8a; text-shadow: none; }
+  footer { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 18px 28px; color: #6d7a8a; text-shadow: none; text-align: center; }
+  .promo { position: relative; isolation: isolate; padding: 7px 18px; color: var(--ink); text-shadow: 1px 1px 0 var(--ink-shadow); text-decoration: none; }
+  .promo::before, .promo::after {
+    content: ''; position: absolute; z-index: -1;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  }
+  .promo::before { inset: 0; background: var(--cyan); }
+  .promo::after { inset: 2px; background: #10303a; }
+  .promo:hover::before { background: #fbfbfb; }
+  .promo b { color: var(--cyan); }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+  @media (max-width: 560px) {
+    main { padding: 10px 8px; }
+    .menu { padding: 12px 8px 6px; gap: 6px; }
+    .menu > button { min-width: 86px; padding: 14px 10px 6px; }
+    .banner { margin: 8px 8px 0; }
+  }
   .notice { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(640px, 92vw); z-index: 60; }
 </style>

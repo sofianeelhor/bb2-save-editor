@@ -76,7 +76,7 @@
 </Dialog>
 
 <style>
-  .options { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 8px; }
   .option { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; white-space: normal; padding: 8px 14px; }
   .option .ok { color: #79eb92; }
   .option.on .ok { color: #0b5a2a; text-shadow: none; }

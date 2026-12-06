@@ -15,11 +15,12 @@
   .icon {
     display: block;
     flex: none;
-    width: 64px;
-    height: 64px;
+    --size: calc(32px * var(--scale, 2));
+    width: var(--size);
+    height: var(--size);
     background: url('../data/icons.png') no-repeat;
-    background-size: 2048px auto;
-    background-position: calc((var(--x) * 2 + var(--frame)) * -64px) calc(var(--y) * -64px);
+    background-size: calc(var(--size) * 32) auto;
+    background-position: calc((var(--x) * 2 + var(--frame)) * var(--size) * -1) calc(var(--y) * var(--size) * -1);
     image-rendering: pixelated;
     pointer-events: none;
   }

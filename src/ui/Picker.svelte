@@ -10,20 +10,23 @@
   let open = $state(false);
   let active = $state(0);
   let input: HTMLInputElement;
+  let list = $state<HTMLUListElement>();
 
   const matches = $derived.by(() => {
     if (!open) return [];
     const q = fold(query.trim());
-    if (!q || query === current) return options.slice(0, 60);
+    if (!q || query === current) return options;
     const starts = options.filter((o) => fold(o.label).startsWith(q));
     const contains = options.filter((o) => !fold(o.label).startsWith(q) && fold(o.label).includes(q));
-    return [...starts, ...contains].slice(0, 60);
+    return [...starts, ...contains];
   });
+
+  $effect(() => list?.children[active]?.scrollIntoView({ block: 'nearest' }));
 
   function show() {
     query = current;
     open = true;
-    active = 0;
+    active = Math.max(options.findIndex((o) => o.value === value), 0);
     queueMicrotask(() => input.select());
   }
 
@@ -55,7 +58,7 @@
     onkeydown={key}
   />
   {#if open && matches.length}
-    <ul role="listbox">
+    <ul role="listbox" bind:this={list}>
       {#each matches as option, i (option.value)}
         <li role="option" aria-selected={i === active} tabindex="-1" class:active={i === active} onmousedown={(e) => (e.preventDefault(), choose(option))}>{option.label}</li>
       {/each}

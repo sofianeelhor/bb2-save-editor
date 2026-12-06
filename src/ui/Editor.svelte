@@ -375,7 +375,7 @@
   .where { white-space: nowrap; }
   .top { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
   .ident {
-    min-width: 260px; padding: 6px 26px 6px 12px; background: var(--sheet); color: var(--sheet-ink); text-shadow: 1px 1px 0 var(--sheet-shadow);
+    flex: 1; min-width: min(260px, 100%); max-width: 420px; padding: 6px 26px 6px 12px; background: var(--sheet); color: var(--sheet-ink); text-shadow: 1px 1px 0 var(--sheet-shadow);
     clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
   }
   .ident .line { display: flex; gap: 10px; align-items: center; min-height: 22px; }
@@ -387,7 +387,7 @@
   .types { display: flex; gap: 6px; padding-top: 4px; }
   .actions { gap: 8px; }
   fieldset { border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; align-items: start; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 14px; align-items: start; }
   .sheet { --labels: 118px; }
   .value.wide > :global(.picker) { flex: 1; }
   .value input:not([type]) { width: 170px; }
@@ -409,7 +409,7 @@
   .stats td.over { color: #e32020; }
   .stats input { width: 64px; text-align: right; }
 
-  .moves { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 8px 14px; }
+  .moves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 8px 14px; }
   .move {
     --c: 18px; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 4px; padding: 6px 28px; min-width: 0;
   }
@@ -427,7 +427,16 @@
   .tag.none { background: #494949; color: #9a9a9a; text-shadow: none; }
   .pp { padding-left: 68px; }
   .pp input { width: 56px; }
+  .pp span { white-space: nowrap; }
 
   h3 { margin-top: 4px; }
-  .ribbons { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 14px; }
+  .ribbons { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 6px 14px; }
+  @media (max-width: 560px) {
+    .body { padding: 10px 8px 14px; }
+    .stats th, .stats td { padding: 3px 4px; }
+    .stats tbody th::before { content: none; }
+    .stats input { width: 46px; }
+    .move { padding: 6px 20px; }
+    .pp { padding-left: 0; }
+  }
 </style>

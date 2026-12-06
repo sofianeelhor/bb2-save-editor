@@ -79,7 +79,7 @@
     box-shadow: inset 0 6px 0 #00308a;
   }
   .summary { color: #fbfbfb; text-shadow: 1px 1px 0 #00308a; }
-  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 6px 18px; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 6px 18px; }
   .item { position: relative; isolation: isolate; display: flex; align-items: center; gap: 6px; padding: 4px 16px 4px 14px; min-height: 38px; }
   .item:focus-within { z-index: 5; }
   .item::before, .item::after {
